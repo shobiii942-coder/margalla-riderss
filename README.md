@@ -1,12 +1,13 @@
-# Margalla Riders
+# Margalla Riders Â· phone app
 
-A meeting point for motorbike riders in Islamabad and Rawalpindi.
+The Margalla Riders app built for phones: find bike riders in Islamabad and Rawalpindi who are free on your dates, check weather and road status on northern routes, and plan group rides.
 
-- **Riders:** profiles with bike, riding level and free dates, with date matching
-- **Routes:** club routes from Pir Sohawa to Khunjerab Pass, with difficulty, elevation profile, road surface, stages and rider highlights
-- **Availability:** a calendar of who is free to ride each day
-- **Group rides:** plan a ride on a route and let others join
+- Installs to the home screen (iPhone: Safari â†’ Share â†’ Add to Home Screen. Android: Chrome â†’ Install app)
+- Opens full screen with its own icon and splash screen
+- Bottom tab bar, bottom sheets and a quick "Plan ride" button
+- Works offline for browsing routes; weather and maps need data
+- On a computer it shows inside a phone frame (add `?app=1` to the address to open the app itself)
 
-This GitHub Pages site is the public preview with sample riders. Hero video: "Riding Motorcycle on Mountain Road" from Pexels (free to use under the Pexels license). Distances and altitudes are approximate. Check road and border status before riding.
+This is the public preview with sample riders. Hero video: "Riding Motorcycle on Mountain Road" from Pexels. Weather by Open-Meteo.com (CC BY 4.0). Distances, altitudes and road status are approximate: confirm with NHMP (130) or NHA before riding.
 
-Live site: https://shobiii942-coder.github.io/margalla-riders/
+Live app: https://shobiii942-coder.github.io/margalla-riders-app/

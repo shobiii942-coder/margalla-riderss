@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Margalla Riders: find bikers in Islamabad and Rawalpindi who are free on your dates, browse northern routes and plan group tours.">
-<meta property="og:title" content="Margalla Riders">
-<meta property="og:description" content="Find ride partners in Islamabad, browse routes from Murree to Khunjerab, and plan group bike tours.">
+<meta name="description" content="Margalla Riders phone app: find bike riders in Islamabad free on your dates, check route weather and road status, and plan group rides.">
 <meta name="theme-color" content="#0B0D0E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B1A'/%3E%3Ccircle cx='9' cy='21' r='5' fill='none' stroke='%23170800' stroke-width='2.5'/%3E%3Ccircle cx='23' cy='21' r='5' fill='none' stroke='%23170800' stroke-width='2.5'/%3E%3Cpath d='M9 21l5-9h6l3 9' fill='none' stroke='%23170800' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Margalla">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* On a computer, show the app inside a phone frame (device.html). Phones, installed apps and ?app=1 get the app itself. */
+(function(){var q=location.search,top=window.top===window.self,sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(/frame=1/.test(q))document.documentElement.classList.add("in-frame");
+if(top&&!sa&&!/(frame|app)=1/.test(q)&&innerWidth>=900&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))location.replace("device.html");})();
+</script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:0}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
-<body><title>Margalla Riders</title>
+<body><div id="splash" aria-hidden="true"><div><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="22" r="5.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="22" r="5.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 22 L14 12 L21 12 L24 22 M14 12 L12 8 M19 12 L17 17 L8 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Margalla Riders</b><small>Ride together</small></div></div>
+<title>Margalla Riders</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -47,6 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs button:hover{color:var(--ink);background:var(--sunk)}
 .tabs button[aria-selected="true"]{background:var(--sign);color:var(--sign-ink)}
 @media (max-width:760px){
+  .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)} /* a blurred header would trap the fixed tab bar inside it */
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;justify-content:space-around;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);
     padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;flex:1;border-radius:12px}
@@ -384,6 +396,101 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
   @keyframes drive{to{stroke-dashoffset:-48}}
 }
 </style>
+<style id="phone-shell">
+/* Phone app shell: native-feeling chrome on top of the Margalla Riders app.
+   Compact app bar, icon tab bar with an active pill, bottom sheets instead of centred dialogs,
+   a floating plan button, splash screen, and no desktop hover effects. */
+html,body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+body{-webkit-text-size-adjust:100%;touch-action:manipulation}
+.tabs,.topbar,.fab,.m-act{-webkit-user-select:none;user-select:none}
+
+/* inside the desktop phone frame: leave room for the status bar and camera */
+html.in-frame{padding-top:38px!important}html.in-frame .topbar{top:38px}html.in-frame body::before{height:38px}
+
+/* app bar */
+.topbar .wrap{padding-block:8px;gap:10px}
+.brand{font-size:18px;gap:9px}
+.brand .logo{width:32px;height:32px;border-radius:9px}
+.brand small{font-size:9.5px;letter-spacing:.16em}
+.m-act{margin-left:auto;display:flex;align-items:center;gap:8px}
+.m-wx{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 6px;cursor:pointer}
+.m-wx:empty{display:none}
+.m-inst{border:0;border-radius:99px;background:var(--sign);color:var(--sign-ink);font-weight:700;font-size:12.5px;padding:7px 12px;cursor:pointer}
+
+/* tab bar: always at the bottom, icon over label, sliding pill on the active tab */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;justify-content:space-around;gap:0;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.tabs button{flex:1;flex-direction:column;gap:3px;font-size:11px;font-weight:600;padding:4px 2px 2px;border-radius:12px;min-height:52px;justify-content:center;position:relative}
+.tabs button svg{width:24px;height:24px;padding:3px 14px;box-sizing:content-box;border-radius:99px;transition:background .2s,color .2s}
+.tabs button:hover{background:none;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:none;color:var(--ink)}
+.tabs button[aria-selected="true"] svg{background:color-mix(in srgb,var(--sign) 22%,transparent);color:var(--sign)}
+main .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+.savebar{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+
+/* home header: video card */
+.hero{min-height:0;background:var(--bg);border-bottom:0}
+#scene{position:relative;height:clamp(220px,58vw,300px);border-radius:0 0 26px 26px}
+.scrim{inset:auto 0 auto 0;top:calc(clamp(220px,58vw,300px) - 80px);height:82px;background:linear-gradient(180deg,rgba(11,13,14,0),var(--bg));border-radius:0 0 26px 26px}
+.hero .wrap{grid-template-columns:1fr;padding-block:0 18px;margin-top:-30px;gap:16px}
+.hero h1{font-size:clamp(32px,9.5vw,42px);margin-top:8px}
+.hero p{font-size:14.5px}
+.hero .cta .ghost{display:none}
+.hero .cta .btn{flex:1;justify-content:center}
+.vcap{display:none}
+.stats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stats>*{flex:0 0 auto;min-width:150px;scroll-snap-align:start}
+.stats .gauge{min-width:210px}
+
+/* headings and lists sized for one hand */
+.sec-head h2{font-size:26px}
+.sec-head{flex-wrap:wrap;gap:8px}
+.sec-head [data-act="plan"],.sec-head [data-act="tab"]{display:none} /* the floating button and tab bar cover these */
+.rseg,#view>.row:has(.chip.pick){flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.rseg::-webkit-scrollbar{display:none}.rseg>*,#view>.row>.chip{flex:none}
+#notice>*{font-size:13px;line-height:1.45;padding:10px 12px}
+#notice>* p{margin:0}
+#view{animation:none}
+#view.m-in>*{animation:m-in .22s ease-out both}
+@keyframes m-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{transform:none}
+
+/* bottom sheet dialogs */
+dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px));border-radius:24px 24px 0 0;border-bottom:0;overflow:auto;overscroll-behavior:contain;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+dialog[open]{animation:m-sheet .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes m-sheet{from{transform:translateY(100%)}to{transform:none}}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#dlgBody::before{content:"";display:block;width:42px;height:5px;border-radius:99px;background:var(--line);margin:10px auto 0;position:sticky;top:10px}
+.dlg{padding:14px 18px 22px}
+.dlg h2{font-size:26px}
+dialog.m-drag{transition:none}
+
+/* floating plan button */
+.fab{position:fixed;z-index:24;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;
+  height:56px;padding:0 20px 0 16px;border:0;border-radius:18px;background:var(--sign);color:var(--sign-ink);font-weight:800;font-size:15px;box-shadow:0 10px 28px rgba(255,107,26,.35),0 2px 6px rgba(0,0,0,.4);cursor:pointer}
+.fab svg{width:24px;height:24px}
+.fab.on{display:flex}
+@media (prefers-reduced-motion:no-preference){.fab.on{animation:m-in .25s ease-out}}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .35s}
+#splash.out{opacity:0;pointer-events:none}
+#splash div{display:flex;flex-direction:column;align-items:center;gap:14px}
+#splash .logo{width:84px;height:84px;border-radius:24px;background:var(--sign);color:var(--sign-ink);display:grid;place-items:center;box-shadow:0 18px 50px rgba(255,107,26,.35)}
+#splash .logo svg{width:54px;height:54px}
+#splash b{font-family:var(--display);font-size:28px;letter-spacing:.08em;text-transform:uppercase}
+#splash small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){#splash .logo{animation:m-pop .6s cubic-bezier(.2,.9,.3,1.3)}@keyframes m-pop{from{transform:scale(.6);opacity:0}}}
+
+/* install help sheet */
+.m-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.m-share{display:inline-block;vertical-align:-4px;width:18px;height:18px}
+</style>
+
 
 <header class="topbar"><div class="wrap">
   <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="22" r="5.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="22" r="5.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 22 L14 12 L21 12 L24 22 M14 12 L12 8 M19 12 L17 17 L8 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>Margalla Riders<small>Islamabad · Rawalpindi</small></span></div>
@@ -425,7 +532,8 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 /* Hero ride video: real footage, muted loop, with play/pause; pauses off-screen and for reduced motion */
 (function(){
   const v=document.getElementById("scene");if(!v)return;
-  v.src=(window.claude&&window.claude.use)?"/_blob/e667c363511ee6a6c54221b57f66b234":"media/ride.mp4";
+  if(!(window.claude&&window.claude.use))v.addEventListener("error",function alt(){v.removeEventListener("error",alt);v.src="ride.mp4"});
+  v.src=(window.claude&&window.claude.use)?"/_blob/e667c363511ee6a6c54221b57f66b234":"ride.mp4";
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let want=!reduce,vis=true;
   const btn=document.getElementById("vctl"),ico=document.getElementById("vico");
   function sync(){const on=want&&vis&&!document.hidden;if(on){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause();
@@ -1223,6 +1331,67 @@ wxLoad();
     err=>{S.rides=[];gotRides=true;done();soft()});
   render();
 })();
+</script>
+
+<button class="fab" id="fab" type="button" aria-label="Plan a group ride"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Plan ride</span></button>
+<script>
+/* Phone app shell behaviour */
+{
+const SHORT={calendar:"Calendar",rides:"Rides",profile:"Profile"};
+document.querySelectorAll("#tabs button").forEach(b=>{const s=SHORT[b.dataset.tab];if(s)b.querySelector("span").textContent=s});
+
+/* app bar actions: today's Islamabad weather and Install */
+const bar=document.querySelector(".topbar .wrap"),act=document.createElement("div");act.className="m-act";
+act.innerHTML=`<button class="m-wx" id="m-wx" type="button" aria-label="Today's weather in Islamabad. Opens the calendar"></button><button class="m-inst" id="m-inst" type="button" hidden>Install</button>`;
+bar.appendChild(act);
+document.body.appendChild(document.getElementById("tabs")); /* out of the blurred header so it can sit at the bottom of the screen */
+function mWx(){const x=wxDay("isb",TODAY),el=document.getElementById("m-wx");if(!x){el.innerHTML="";return}el.innerHTML=wxIcon(x.c,20)+x.hi+"°"}
+document.getElementById("m-wx").addEventListener("click",()=>{S.selDate=TODAY;S.tab="calendar";render();window.scrollTo({top:0})});
+
+/* floating plan button on Rides and Calendar */
+const fab=document.getElementById("fab");
+fab.addEventListener("click",()=>planRide(S.tab==="calendar"&&S.selDate&&S.selDate>=TODAY?S.selDate:""));
+function mAfter(){fab.classList.toggle("on",S.tab==="rides"||S.tab==="calendar");mWx()}
+
+/* hook the app's render and weather refresh */
+const _render=render;render=function(){_render();mAfter()};
+const _wx=wxRefresh;wxRefresh=function(){_wx();mWx()};
+mAfter();
+
+/* tab change: light haptic tap and a short slide-in */
+document.getElementById("tabs").addEventListener("click",e=>{if(!e.target.closest("button"))return;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  const v=document.getElementById("view");v.classList.remove("m-in");void v.offsetWidth;v.classList.add("m-in")});
+
+/* bottom sheets: drag the sheet down to close */
+const d=document.getElementById("dlg");let y0=null,dy=0;
+d.addEventListener("touchstart",e=>{if(d.scrollTop>2||e.target.closest("input,textarea,select"))return;y0=e.touches[0].clientY;dy=0},{passive:true});
+d.addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){d.classList.add("m-drag");d.style.transform=`translateY(${dy}px)`}},{passive:true});
+d.addEventListener("touchend",()=>{if(y0===null)return;y0=null;d.classList.remove("m-drag");d.style.transition="transform .2s";
+  if(dy>110){d.style.transform="translateY(100%)";setTimeout(()=>{d.close();d.style.transform="";d.style.transition=""},180)}else{d.style.transform="";setTimeout(()=>d.style.transition="",200)}});
+
+/* install: Android/desktop Chrome prompt, iPhone instructions */
+const inst=document.getElementById("m-inst");let ask=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;inst.hidden=false});
+window.addEventListener("appinstalled",()=>{inst.hidden=true;toast("Margalla Riders is on your home screen")});
+if(ios&&!standalone)inst.hidden=false;
+inst.addEventListener("click",async()=>{
+  if(ask){ask.prompt();const r=await ask.userChoice.catch(()=>null);ask=null;if(r&&r.outcome==="accepted")inst.hidden=true;return}
+  openDlg(`<div class="dlg"><h2>Install the app</h2><p class="hint">Put Margalla Riders on your home screen. It opens full screen like any other app.</p>
+   <ol class="m-steps"><li>Tap the <b>Share</b> button <svg class="m-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> in Safari's toolbar.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+   <p class="hint">On Android, open this page in Chrome and tap <b>Install app</b> in the ⋮ menu.</p>
+   <div class="row"><span class="spacer"></span><button class="btn primary" data-act="close">Got it</button></div></div>`)});
+
+/* splash */
+const sp=document.getElementById("splash");
+if(sp){const hide=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),400)};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("mr-splash"))hide();else setTimeout(hide,900);
+  try{sessionStorage.setItem("mr-splash","1")}catch(_){}}
+
+/* offline support */
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 </script>
 
 </body>

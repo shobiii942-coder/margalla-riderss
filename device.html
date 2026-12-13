@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margalla Riders app</title>
+<meta name="theme-color" content="#0B0D0E">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Desktop showcase: the phone app running inside a phone frame, with how to get it on a phone. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 70% 30%,#3a1d0c 0%,#0B0D0E 60%);color:#ECEFF1;font:16px/1.55 Saira,system-ui,sans-serif;display:grid;place-items:center;overflow-x:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,420px) auto;gap:clamp(32px,6vw,90px);align-items:center;padding:32px max(5vw,16px)}
+@media (max-width:880px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.copy{order:2}}
+.kick{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#F5C518}
+h1{font:800 clamp(40px,5vw,60px)/1 "Saira Condensed",sans-serif;text-transform:uppercase;margin:12px 0 14px}
+h1 em{font-style:normal;color:#FF6B1A}
+p{color:#B9C2C7;margin:0 0 14px;max-width:44ch}
+.url{display:inline-block;font:500 14px "JetBrains Mono",monospace;background:#15181A;border:1px solid #2A3035;border-radius:10px;padding:10px 14px;color:#ECEFF1;text-decoration:none;word-break:break-all}
+.steps{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.steps b{color:#ECEFF1}
+.steps li{display:flex;gap:10px}.steps span{flex:none;width:26px;height:26px;border-radius:50%;background:#FF6B1A;color:#170800;font-weight:800;display:grid;place-items:center;font-size:13px}
+@media (max-width:880px){.steps li{justify-content:center;text-align:left}}
+.phone{--w:390px;--h:844px;width:calc(var(--w) + 28px);height:calc(var(--h) + 28px);border-radius:60px;padding:14px;background:linear-gradient(145deg,#2b2f33,#0d0f10);box-shadow:0 0 0 2px #3a3f44,0 40px 90px rgba(0,0,0,.6),inset 0 0 0 2px #000;position:relative;transform-origin:center;flex:none}
+.phone::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:20px;background:#000;z-index:2}
+.phone iframe{width:var(--w);height:var(--h);border:0;border-radius:46px;background:#0B0D0E;display:block}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="copy">
+    <div class="kick">Phone app · Islamabad riders</div>
+    <h1>Margalla Riders <em>in your pocket</em></h1>
+    <p>Find riders free on your dates, check weather and road status for northern routes, and plan group rides. Try it here, or open it on your phone and add it to your home screen.</p>
+    <a class="url" id="url" href="./"></a>
+    <ul class="steps">
+      <li><span>1</span><div>Open the link above on your phone.</div></li>
+      <li><span>2</span><div><b>iPhone:</b> Safari → Share → Add to Home Screen.</div></li>
+      <li><span>3</span><div><b>Android:</b> Chrome → ⋮ menu → Install app.</div></li>
+    </ul>
+  </div>
+  <div class="phone" id="phone"><iframe src="index.html?frame=1" title="Margalla Riders phone app"></iframe></div>
+</div>
+<script>
+{
+const u=location.href.replace(/device\.html.*$/,"");const a=document.getElementById("url");a.textContent=u.replace(/^https?:\/\//,"");a.href=u;
+const ph=document.getElementById("phone");
+const fit=()=>{const s=Math.min(1,(innerHeight-40)/872,(innerWidth-32)/418);ph.style.transform=s<1?`scale(${s})`:"";ph.style.margin=s<1?`${-(872*(1-s))/2}px ${-(418*(1-s))/2}px`:""};
+addEventListener("resize",fit);fit();
+}
+</script>
+</body>
+</html>
